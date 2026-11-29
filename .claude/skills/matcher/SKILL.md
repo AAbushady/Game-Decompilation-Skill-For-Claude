@@ -199,6 +199,9 @@ When `match` reports exact:
    - a confident invented name;
    - a missing helper behind a repeated expression;
    - a shipped bug that isn't labelled.
+
+   Report the reader test only from functions you opened in this session, and name them in the report. A
+   function nobody opened is `READ-PENDING`: exact, not finished. "Reviewed" with no list is not a result.
 4. **Apply the [free] finishing rules** in their own commit:
    - the function's header banner (R33);
    - names from evidence (R7), invented names marked as invented, placeholders left where nothing is known;

@@ -104,6 +104,11 @@ A project may tighten a rule (for example, make R15 or R33 [match]) or relax one
 freely), in its `AGENTS.md` with the reason. Move a rule into [match] only if it can be checked mechanically, and
 update the checker in the same change. A rule nobody can check turns "matched" into an argument. Rule numbers are
 stable identifiers: add new rules with the next free number, and never renumber.
+A checker change ships with two specimens in the same commit: one function the checker must now flag, and one
+function whose construct is genuine original code that the checker must stop flagging. Run both before the change
+lands. A checker edit that changes a function's status with no source change is a rule change and needs the user's
+ruling with it, because otherwise a loosened test moves functions from `MATCH-PENDING` to matched and both headline
+numbers rise without a byte changing.
 
 ## Linting tools and outside style guides
 

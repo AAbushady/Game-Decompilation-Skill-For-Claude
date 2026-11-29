@@ -141,6 +141,9 @@ In the lane's slot:
    - `RULE-EXCEPTION`s that excuse fake code.
 
    Send fakematches back to the worker as `MATCH-PENDING`. Never rewrite them during the merge.
+   Name in the merge commit the functions this review actually opened. A sample you cannot list is a sample
+   you did not take; a function the lane reports as matched and nobody opened stays `READ-PENDING` and is not
+   counted as reviewed.
 6. **Update the baseline and the reports** with both numbers, and commit them.
 7. **Merge** (squash or PR, per project policy), listing each function's change and rule status, then park the
    slot.
@@ -162,6 +165,10 @@ Never commit or build in a half-finished rebase: check `git status` for unmerged
   Never leave such a decision unrecorded.
 - **Rule changes:** tightening or relaxing a rule is the user's ruling. It is recorded in `AGENTS.md` with the
   reason, and the checker changes in the same commit.
+- **Checker changes:** a checker edit ships in the same commit with two specimens: one function it must now
+  flag, and one genuine original construct it must stop flagging. Run both before it lands. A checker change that
+  moves a function to matched with no source change is a rule change: the count is not banked from it until the
+  user has seen the specimen it lets through.
 - **Rulings and tooling fixes:** relay the user's rulings, including style rulings, to every running worker. When
   a tooling fix that affects running lanes lands on main (a gate or rule-checker fix, for example), send each
   worker the commit to cherry-pick.
